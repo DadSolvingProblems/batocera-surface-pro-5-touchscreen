@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Surface Pro 5 touchscreen driver for Batocera 44 | Dad Solving Problems</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101d29;color:#eff6ff;font:18px/1.6 system-ui,sans-serif}main{max-width:870px;margin:auto;padding:5vw 6vw 60px}header,footer{display:flex;justify-content:space-between;gap:1em;flex-wrap:wrap;font-size:15px}header{border-bottom:1px solid #476071;padding-bottom:20px}a{color:#73e7ce;text-underline-offset:4px}h1{font-size:clamp(37px,6vw,64px);line-height:1.06;letter-spacing:-.045em;margin:.4em 0}h2{font-size:25px;line-height:1.25;margin:1.5em 0 .5em}p,li{color:#c7d6e2}strong{color:white}small{display:block;color:#73e7ce;letter-spacing:.12em;font-weight:700;margin-top:3em}section{padding:1.1em 1.4em;border:1px solid #476071;background:#182d3e;border-radius:16px;margin-top:28px}section p{margin:.5em 0}code{overflow-wrap:anywhere;font-size:.88em}a.btn{display:inline-block;background:#73e7ce;color:#10232a;padding:12px 19px;font-weight:750;border-radius:8px;text-decoration:none;margin:8px 16px 8px 0}a:hover{color:white}a.btn:hover{background:white;color:#10232a}footer{margin-top:44px;border-top:1px solid #476071;padding-top:22px}li{margin:.6em 0}
+</style>
+<main><header><strong>Dad Solving Problems</strong><a href="https://github.com/DadSolvingProblems/batocera-surface-pro-5-touchscreen">View source on GitHub ↗</a></header>
+<small>BATOCERA 44 &nbsp; / &nbsp; X86_64</small>
+<h1>Surface Pro 5<br>touchscreen driver</h1>
+<p>Batocera listed my touchscreen, but every tap failed. This build of the Linux Surface IPTS driver fixed the rejected touch reports on my 2017 Surface Pro.</p>
+<section><strong>Check your kernel before downloading</strong>
+<p>Only tested on Batocera 44 x86_64 with the matching stock Linux 7.2.8 build. Check <code>uname -r</code> and <code>uname -m</code>. This unsigned module runs in the kernel. Never force it to load.</p>
+<a class="btn" href="https://github.com/DadSolvingProblems/batocera-surface-pro-5-touchscreen/releases/download/v1.0.1/Surface-Pro-5-IPTS-Batocera-44-Linux-7.2.8-x86_64-v1.0.1.zip">Download driver ZIP ↓</a> <a href="https://github.com/DadSolvingProblems/batocera-surface-pro-5-touchscreen/releases/download/v1.0.1/Surface-Pro-5-IPTS-Batocera-44-Linux-7.2.8-x86_64-v1.0.1.zip.sha256">SHA-256 checksum</a>
+<p>v1.0.1 · Includes <code>ipts.ko</code>, source, patch and recovery guide.</p></section>
+<h2>Before you try it</h2>
+<ol><li>Back up your setup. Keep a keyboard and recovery drive handy. Verify the ZIP against its checksum, then extract it and run <code>sha256sum -c SHA256SUMS</code> inside the folder.</li>
+<li>Get <a href="https://github.com/linux-surface/iptsd/releases/tag/v3.1.1">iptsd 3.1.1</a> and the <a href="https://github.com/linux-surface/iptsd/blob/v3.1.1/etc/presets/surface-pro-5.conf">Surface Pro 5 preset</a> separately.</li>
+<li>Read the <a href="https://github.com/DadSolvingProblems/batocera-surface-pro-5-touchscreen/blob/main/INSTALL.md">temporary test and recovery instructions</a> before loading the module. Stop if the build checks differ.</li></ol>
+<h2>What worked on my Surface</h2>
+<p>The first build logged <code>Failed to process buffer: -22</code>. Following <a href="https://github.com/linux-surface/intel-precise-touch/issues/34">Linux Surface issue 34</a>, we allowed 7,488 bytes for each EDS1 report. After a live reload, taps registered and landed correctly in portrait mode.</p>
+<p>Startup after reboot, a clean rebuild, a four-corner test and simultaneous game touch and microphone use remain unverified.</p>
+<footer><a href="https://github.com/DadSolvingProblems/batocera-surface-pro-5-touchscreen/releases/tag/v1.0.1">Release notes</a><a href="https://github.com/DadSolvingProblems/batocera-surface-pro-5-touchscreen/blob/main/BUILD.md">Build instructions</a><a href="https://github.com/DadSolvingProblems/batocera-surface-pro-5-touchscreen/blob/main/NOTICES.md">Credits and licenses</a></footer></main></html>
